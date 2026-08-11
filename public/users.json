@@ -1,0 +1,163 @@
+[
+    {
+        "name": "Ayush Shukla",
+        "username": "12314072",
+        "password": "12314072",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143730143704229892"
+            }
+        ]
+    },
+    {
+        "name": "Dev Kumar",
+        "username": "12322810",
+        "password": "12322810",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143730158904229892"
+            }
+        ]
+    },
+    {
+        "name": "Vansh Khokhar",
+        "username": "12311795",
+        "password": "12311795",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143730167704229892"
+            }
+        ]
+    },
+    {
+        "name": "Ayush",
+        "username": "12311916",
+        "password": "12311916",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143730162604229892"
+            },
+            {
+                "name": "Discrete Mathematics",
+                "value": "NPTEL2YCS119S1051303667"
+            },
+            {
+                "name": "Probability and Statistics",
+                "value": "NPTEL2YCS119S1201304563"
+            },
+            {
+                "name": "Computer Networks",
+                "value": "NPTEL2YCS140S1051303653"
+            }
+        ]
+    },
+    {
+        "name": "Aditya Pratap Singh",
+        "username": "12311865",
+        "password": "12311865",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143730162704229892"
+            },
+            {
+                "name": "Discrete Mathematics",
+                "value": "NPTEL2YCS119S1051303673"
+            },
+            {
+                "name": "Probability and Statistics",
+                "value": "NPTEL2YCS119S1201304517"
+            },
+            {
+                "name": "Computer Networks",
+                "value": "NPTEL2YCS140S1051304961"
+            }
+        ]
+    },
+    {
+        "name": "Gaurav",
+        "username": "12314096",
+        "password": "12314096",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143730172204229892"
+            }
+        ]
+    },
+    {
+        "name": "Kartikeya Srivastava",
+        "username": "12315444",
+        "password": "12315444",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143730156904229892"
+            }
+        ]
+    },
+    {
+        "name": "Bhanu Pratap Singh",
+        "username": "12318377",
+        "password": "12318377",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143730158104229892"
+            },
+            {
+                "name": "Software Engineering",
+                "value": "NPTEL2YCS119S1051303693"
+            },
+            {
+                "name": "Discrete Mathematics",
+                "value": "NPTEL2YCS119S1051303602"
+            },
+            {
+                "name": "Probability and Statistics",
+                "value": "NPTEL2YCS119S2351303619"
+            },
+            {
+                "name": "Computer Networks",
+                "value": "NPTEL2YCS140S1051303638"
+            }
+        ]
+    },
+    {
+        "name": "Khushboo Singla",
+        "username": "12312928",
+        "password": "12312928",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143730326104229892"
+            }
+        ]
+    },
+    {
+        "name": "Jashanpreet Singh",
+        "username": "12325083",
+        "password": "12325083",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143730331404229892"
+            }
+        ]
+    },
+    {
+        "name": "Snehasish Mandal",
+        "username": "12314032",
+        "password": "12314032",
+        "tokens": [
+            {
+                "name": "Cloud Computing",
+                "value": "NPTEL25CS11S143274906104229892"
+            }
+        ]
+    }
+]

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>NPTEL | Student Portal</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #000000;
+            --surface: #0a0a0a;
+            --border: #1a1a1a;
+            --accent: #ffffff;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background: var(--bg-black);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .hidden { display: none !important; }
+
+        .app-container {
+            width: 100%;
+            max-width: 440px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 32px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Input Fields */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            background: #0f0f0f;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: white;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #404040;
+            background: #151515;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            background: var(--accent);
+            color: black;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Token Selection */
+        .token-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .token-item {
+            background: #0f0f0f;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .token-item:hover {
+            border-color: #404040;
+            background: #151515;
+        }
+
+        .token-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .token-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Dashboard */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            margin-bottom: 16px;
+            padding: 4px;
+        }
+
+        .profile-section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-section p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .data-card {
+            background: #0f0f0f;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .data-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px;
+            background: #1a1a1a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .download-btn:hover {
+            background: #252525;
+            border-color: #404040;
+        }
+
+        .qr-area {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .qr-box {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .qr-box img {
+            display: block;
+            width: 120px;
+            height: 120px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 13px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-btn:hover { color: white; }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #ff3b30;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+
+        #toast.show { transform: translateX(-50%) translateY(0); }
+
+    </style>
+</head>
+
+<body>
+    <div id="toast"></div>
+
+    <div class="app-container">
+        <!-- 1. Login -->
+        <div id="login-section" class="card">
+            <div class="header">
+                <h1>Login</h1>
+                <p>NPTEL Student Portal</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn">Continue</button>
+            </form>
+        </div>
+
+        <!-- 2. Tokens -->
+        <div id="token-section" class="card hidden">
+            <button class="back-btn" onclick="showSection('login-section')">
+                <i class="fas fa-chevron-left"></i> Logout
+            </button>
+            <div class="header">
+                <h1 id="welcome-name">Courses</h1>
+                <p>Select a certificate to view</p>
+            </div>
+            <div class="token-list" id="token-list-container"></div>
+        </div>
+
+        <!-- 3. Dashboard -->
+        <div id="dashboard-section" class="card hidden">
+            <button class="back-btn" id="to-tokens-btn">
+                <i class="fas fa-chevron-left"></i> All Courses
+            </button>
+            
+            <div class="profile-section">
+                <img id="user-avatar" src="" alt="Avatar" class="avatar">
+                <h2 id="display-user-name">Name</h2>
+                <p id="display-token-value">ID: ...</p>
+            </div>
+
+            <div class="data-card">
+                <div class="data-card-header">
+                    <div>
+                        <p class="label">Certificate</p>
+                        <p class="value" id="display-course-name">Course Name</p>
+                    </div>
+                    <i class="fas fa-award" style="color: #606060"></i>
+                </div>
+                <a id="certificate-link" href="#" download class="download-btn">
+                    <i class="fas fa-download"></i> Download PDF
+                </a>
+            </div>
+
+            <div class="qr-area">
+                <p class="label">Verify authenticity</p>
+                <div class="qr-box">
+                    <img id="qr-code-img" src="" alt="QR">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            btn.textContent = 'Verifying...';
+
+            try {
+                const res = await fetch('/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        username: document.getElementById('username').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+
+                if (res.ok) {
+                    currentUser = await res.json();
+                    renderTokens();
+                } else {
+                    showToast('Invalid credentials');
+                }
+            } catch (err) {
+                showToast('Server error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Continue';
+            }
+        });
+
+        function renderTokens() {
+            document.getElementById('welcome-name').textContent = currentUser.name;
+            const container = document.getElementById('token-list-container');
+            container.innerHTML = '';
+
+            currentUser.tokens.forEach(t => {
+                const div = document.createElement('div');
+                div.className = 'token-item';
+                div.innerHTML = `
+                    <div class="token-info">
+                        <h3>${t.name}</h3>
+                        <p>${t.value.substring(0, 15)}...</p>
+                    </div>
+                    <i class="fas fa-chevron-right" style="font-size: 12px; color: #404040"></i>
+                `;
+                div.onclick = () => selectToken(t);
+                container.appendChild(div);
+            });
+
+            showSection('token-section');
+        }
+
+        function selectToken(t) {
+            const sanitizedCourseName = t.name.toLowerCase().replace(/\s+/g, '');
+            document.getElementById('display-course-name').textContent = t.name;
+            document.getElementById('display-user-name').textContent = currentUser.name;
+            document.getElementById('display-token-value').textContent = 'ID: ' + t.value;
+            document.getElementById('certificate-link').href = `/NOC/NOC25/SEM1/Ecertificates/106/noc25-cs11/Course/${currentUser.username}-${sanitizedCourseName}.pdf`;
+            
+            const avatar = document.getElementById('user-avatar');
+            avatar.src = `/userimages/${currentUser.username}.png`;
+            avatar.onerror = () => avatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=1a1a1a&color=fff&size=200`;
+            
+            const qr = document.getElementById('qr-code-img');
+            qr.src = `/qrcodes/${currentUser.username}-${sanitizedCourseName}.png`;
+            qr.onerror = () => qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=` + t.value;
+
+            showSection('dashboard-section');
+        }
+
+        document.getElementById('to-tokens-btn').onclick = () => {
+            if (currentUser.tokens.length === 1) showSection('login-section');
+            else showSection('token-section');
+        };
+    </script>
+</body>
+
+</html>

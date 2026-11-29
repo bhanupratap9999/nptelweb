@@ -82,7 +82,7 @@ app.get('/verify/:id',(req,res)=>{
   });
 })
 
-app.get('/datamap.json',(req,res)=>{
+app.get('/datamap',(req,res)=>{
   const filePath = path.join(__dirname, 'public', 'datamap.json');
   res.sendFile(filePath, err => {
     if (err) {

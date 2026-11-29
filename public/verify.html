@@ -61,7 +61,7 @@
         const id = window.location.pathname.split('/').pop();
 
         if (!id) throw new Error('Missing certificate ID');
-
+        document.title = `NPTEL Certificate ${id}`;  
         // Fetch ID-to-file mapping
         const response = await fetch('/datamap');
 

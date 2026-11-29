@@ -5,6 +5,14 @@ const PORT = 3000;
 const users = require('./public/users.json');
 
 // Middleware to serve static files
+
+app.use((req, res, next) => {
+    const host = req.hostname.toLowerCase();
+    if (host === 'nptelacs.in' || host === 'www.nptelacs.in') {
+        return res.redirect(301, `https://beta.nptelacs.in${req.originalUrl}`);
+    }
+    next();
+});
 app.use(express.static(path.join(__dirname, 'Assets')));
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');

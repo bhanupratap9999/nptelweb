@@ -65,6 +65,15 @@ app.get('/noc/Ecertificate', (req, res) => {
     res.render('test', { certId: mappedId });
 });
 
+app.get('/verify/:id',(req,res)=>{
+  const filePath = path.join(__dirname, 'public', 'verify.html');
+  res.sendFile(filePath, err => {
+    if (err) {
+      res.status(404).send('File not found');
+    }
+  });
+})
+
 // Start server
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);

@@ -82,6 +82,15 @@ app.get('/verify/:id',(req,res)=>{
   });
 })
 
+app.get('/datamap.json',(req,res)=>{
+  const filePath = path.join(__dirname, 'public', 'datamap.json');
+  res.sendFile(filePath, err => {
+    if (err) {
+      res.status(404).send('File not found');
+    }
+  });
+})
+
 // Start server
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
